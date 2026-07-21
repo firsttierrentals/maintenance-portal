@@ -107,8 +107,8 @@ exports.handler = async (event) => {
       return ok(data);
     }
 
-    if (action === 'createWorkOrder') {
-      const { address, jobType, scheduledDate, scheduledTime, description, assignedTo } = body;
+    if (action === 'listProperties') {      const qs = new URLSearchParams();
+      const { address, propertyID, portfolioID, jobType, scheduledDate, scheduledTime, description, assignedTo } = body;
       // Build description that includes assignment so techs can filter their jobs
       const fullDesc = [
         description,
@@ -121,7 +121,7 @@ exports.handler = async (event) => {
         notes: fullDesc,
         work_order_type: jobType,
       };
-      if (scheduledDate) {
+      if (propertyID)  payload.propertyID  = propertyID;      if (portfolioID) payload.portfolioID = portfolioID;
         payload.scheduled_start = scheduledTime
           ? `${scheduledDate}T${scheduledTime}:00`
           : scheduledDate;
