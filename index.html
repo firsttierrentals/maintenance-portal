@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>First Tier Rentals — Maintenance Portal</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f2a4a;
+      --navy-light: #1e3a5f;
+      --blue-mid: #2563eb;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
+      --shadow: 0 2px 12px rgba(0,0,0,.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,.12);
+      --radius: 10px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      font-size: 15px;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .header {
+      background: var(--navy);
+      color: white;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-brand { line-height: 1.2; }
+    .header-brand .company { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
+    .header-brand .portal  { font-size: 15px; font-weight: 700; letter-spacing: .5px; }
+    .header-user { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .header-user .name { opacity: .9; font-weight: 500; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+    /* ── Buttons ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 18px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all .15s; text-decoration: none; line-height: 1;
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-success { background: var(--green); color: white; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-amber  { background: var(--amber); color: white; }
+    .btn-red    { background: var(--red); color: white; }
+    .btn-ghost  { background: transparent; color: var(--gray-500); border: 1px solid var(--gray-200); }
+    .btn-ghost:hover { background: var(--gray-100); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; }
+    .btn-full { width: 100%; }
+    .btn-link { background: none; border: none; color: var(--navy); font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
+
+    /* ── Cards ───────────────────────────────────────────────── */
+    .card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+
+    /* ── Forms ───────────────────────────────────────────────── */
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+    .form-group label .req { color: var(--red); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200);
+      border-radius: 8px; font-size: 14px; background: white; transition: border-color .15s;
+      font-family: inherit; color: var(--gray-900);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--navy);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+    /* ── Tabs ────────────────────────────────────────────────── */
+    .tabs { display: flex; border-bottom: 2px solid var(--gray-200); margin-bottom: 24px; gap: 4px; overflow-x: auto; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 10px 18px; cursor: pointer; color: var(--gray-500);
+      font-weight: 600; font-size: 14px; white-space: nowrap;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: all .15s;
+    }
+    .tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+    .tab:hover:not(.active) { color: var(--gray-700); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── Login screen ─────────────────────────────────────────── */
+    .login-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+    .login-header { background: var(--navy); padding: 20px; text-align: center; color: white; }
+    .login-header .co  { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: .7; }
+    .login-header .ttl { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .login-body { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; }
+    .login-card { background: white; border-radius: 14px; padding: 32px; width: 100%; max-width: 360px; box-shadow: var(--shadow-lg); }
+    .login-card h2 { font-size: 16px; color: var(--gray-700); margin-bottom: 20px; }
+
+    .pin-display {
+      background: var(--gray-50); border: 1.5px solid var(--gray-200);
+      border-radius: 8px; padding: 14px; text-align: center;
+      font-size: 28px; letter-spacing: 10px; min-height: 58px;
+      margin: 16px 0; color: var(--navy); font-weight: 700;
+    }
+    .pin-display.error { background: #fee2e2; border-color: var(--red); color: var(--red); font-size: 14px; letter-spacing: 0; }
+
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .pin-btn {
+      padding: 15px; border: 1.5px solid var(--gray-200); border-radius: 10px;
+      background: white; font-size: 20px; font-weight: 600; cursor: pointer;
+      color: var(--gray-900); transition: all .1s; user-select: none;
+    }
+    .pin-btn:active { background: var(--gray-100); transform: scale(.97); }
+    .pin-btn.del { font-size: 16px; color: var(--gray-500); }
+    .pin-btn.clr { font-size: 13px; color: var(--red); }
+
+    /* ── Work order cards ─────────────────────────────────────── */
+    .wo-list { display: flex; flex-direction: column; gap: 10px; }
+    .wo-card {
+      background: white; border: 1.5px solid var(--gray-200); border-radius: var(--radius);
+      padding: 16px; cursor: pointer; transition: all .15s;
+    }
+    .wo-card:hover { border-color: var(--navy); box-shadow: var(--shadow); }
+    .wo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .wo-num  { font-size: 11px; font-weight: 700; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; }
+    .wo-addr { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .wo-meta { font-size: 13px; color: var(--gray-500); }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; letter-spacing: .3px;
+    }
+    .badge-open      { background: #fef9c3; color: #854d0e; }
+    .badge-completed { background: #dcfce7; color: #166534; }
+    .badge-progress  { background: #dbeafe; color: #1d4ed8; }
+
+    /* ── Stats ───────────────────────────────────────────────── */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .stat { background: white; border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); }
+    .stat-num { font-size: 38px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .stat-lbl { font-size: 12px; color: var(--gray-500); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Table ───────────────────────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th { background: var(--gray-50); padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid var(--gray-200); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+    tbody tr:hover td { background: var(--gray-50); }
+
+    /* ── Materials rows ──────────────────────────────────────── */
+    .mat-row { display: grid; grid-template-columns: 1fr 80px 100px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .mat-row input { padding: 7px 10px; border: 1.5px solid var(--gray-200); border-radius: 7px; font-size: 13px; }
+    .mat-row input:focus { outline: none; border-color: var(--navy); }
+    .mat-del { width: 36px; height: 36px; border: none; background: #fee2e2; color: var(--red); border-radius: 7px; cursor: pointer; font-size: 16px; }
+
+    /* ── Photo strip ─────────────────────────────────────────── */
+    .photo-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .photo-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--gray-200); }
+    .photo-add {
+      width: 72px; height: 72px; border: 2px dashed var(--gray-200); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      color: var(--gray-400); font-size: 24px; position: relative;
+    }
+    .photo-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    /* ── Alerts ──────────────────────────────────────────────── */
+    .alert { padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .empty   { text-align: center; padding: 48px; color: var(--gray-400); font-size: 14px; }
+    .loading { text-align: center; padding: 48px; color: var(--gray-400); font-size: 14px; }
+    .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--gray-200); border-top-color: var(--navy); border-radius: 50%; animation: spin .7s linear infinite; margin-right: 8px; vertical-align: middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Filters bar ──────────────────────────────────────────── */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    .filters select, .filters input[type=date] {
+      padding: 7px 10px; border: 1.5px solid var(--gray-200);
+      border-radius: 8px; font-size: 13px; background: white;
+    }
+    .filters select:focus, .filters input[type=date]:focus { outline: none; border-color: var(--navy); }
+
+    /* ── Tech mgmt rows ──────────────────────────────────────── */
+    .tech-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
+    .tech-row:last-child { border: none; }
+    .tech-info .tech-name { font-weight: 600; }
+    .tech-info .tech-pin  { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat-num { font-size: 28px; }
+      .mat-row { grid-template-columns: 1fr 60px 90px 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     VIEW: Tech Login
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="view active login-wrap" id="view-login">
+  <div class="login-header">
+    <div class="co">First Tier Rentals</div>
+    <div class="ttl">Maintenance Portal</div>
+  </div>
+  <div class="login-body">
+    <div class="login-card">
+      <h2>Select your name and enter your PIN</h2>
+
+      <div class="form-group">
+        <select id="tech-select" onchange="pinReset()">
+          <option value="">— Select your name —</option>
+        </select>
+      </div>
+
+      <div class="pin-display" id="pin-display"></div>
+
+      <div class="pin-pad">
+        <button class="pin-btn" onclick="pinPress('1')">1</button>
+        <button class="pin-btn" onclick="pinPress('2')">2</button>
+        <button class="pin-btn" onclick="pinPress('3')">3</button>
+        <button class="pin-btn" onclick="pinPress('4')">4</button>
+        <button class="pin-btn" onclick="pinPress('5')">5</button>
+        <button class="pin-btn" onclick="pinPress('6')">6</button>
+        <button class="pin-btn" onclick="pinPress('7')">7</button>
+        <button class="pin-btn" onclick="pinPress('8')">8</button>
+        <button class="pin-btn" onclick="pinPress('9')">9</button>
+        <button class="pin-btn del" onclick="pinPress('⌫')">⌫</button>
+        <button class="pin-btn" onclick="pinPress('0')">0</button>
+        <button class="pin-btn clr" onclick="pinPress('CLR')">CLR</button>
+      </div>
+
+      <div style="text-align:right; margin-top:8px">
+        <button class="btn-link" onclick="showView('view-admin-login')">Admin →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     VIEW: Tech Dashboard
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="view" id="view-tech">
+  <div class="header">
+    <div class="header-brand">
+      <div class="company">First Tier Rentals</div>
+      <div class="portal">Maintenance Portal</div>
+    </div>
+    <div class="header-user">
+      <span class="name" id="tech-name-display"></span>
+      <button class="btn btn-ghost btn-sm" onclick="techLogout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs" id="tech-tabs">
+      <div class="tab active" data-tab="work-orders" onclick="techTab('work-orders')">Work Orders</div>
+      <div class="tab" data-tab="log-job" onclick="techTab('log-job')">Log a Job</div>
+      <div class="tab" data-tab="my-jobs" onclick="techTab('my-jobs')">My Jobs</div>
+    </div>
+
+    <!-- Work Orders tab -->
+    <div class="tab-content active" id="tc-work-orders">
+      <div id="tech-wo-list" class="wo-list">
+        <div class="loading"><span class="spinner"></span>Loading…</div>
+      </div>
+    </div>
+
+    <!-- Log a Job tab -->
+    <div class="tab-content" id="tc-log-job">
+      <div id="job-alert"></div>
+      <div class="card">
+        <div class="form-group">
+          <label>Work Order # or description <span class="req">*</span></label>
+          <input type="text" id="job-wo-ref" placeholder="e.g. 1042 or Kitchen faucet leak">
+        </div>
+        <!-- hidden — set when started from a WO card -->
+        <input type="hidden" id="job-wo-id">
+
+        <div class="form-group">
+          <label>Property address <span class="req">*</span></label>
+          <input type="text" id="job-address" placeholder="123 Main St, Windermere FL">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Time in <span class="req">*</span></label>
+            <input type="time" id="job-time-in">
+          </div>
+          <div class="form-group">
+            <label>Time out <span class="req">*</span></label>
+            <input type="time" id="job-time-out">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Job type <span class="req">*</span></label>
+            <select id="job-type">
+              <option value="">-- Select type --</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>HVAC</option>
+              <option>Appliance</option>
+              <option>Landscaping</option>
+              <option>Turnover / Make-ready</option>
+              <option>Inspection</option>
+              <option>General repair</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mileage (one-way)</label>
+            <input type="number" id="job-mileage" value="0" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Materials used</label>
+          <div style="margin-bottom:8px">
+            <div class="mat-row" style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px">
+              <div>Item name</div><div>Qty</div><div>Unit cost</div><div></div>
+            </div>
+          </div>
+          <div id="mat-list"></div>
+          <button class="btn btn-ghost btn-sm" onclick="addMaterial()">+ Add item</button>
+        </div>
+
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea id="job-notes" placeholder="What was done, issues found, parts to order, follow-up needed…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Photos</label>
+          <div class="photo-list" id="photo-list">
+            <div class="photo-add" title="Add photo">
+              <span>+</span>
+              <input type="file" accept="image/*" multiple onchange="addPhotos(this)">
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn btn-success btn-full" id="submit-job-btn" onclick="submitJob()">Submit Job Log</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Jobs tab -->
+    <div class="tab-content" id="tc-my-jobs">
+      <div id="my-jobs-list" class="wo-list">
+        <div class="empty">No jobs logged yet today.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     VIEW: Admin Login
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="view login-wrap" id="view-admin-login">
+  <div class="login-header">
+    <div class="co">First Tier Rentals</div>
+    <div class="ttl">Admin Login</div>
+  </div>
+  <div class="login-body">
+    <div class="login-card">
+      <h2>Enter admin password</h2>
+      <div id="admin-login-alert"></div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pw" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') adminLogin()">
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-ghost" onclick="showView('view-login')">← Back</button>
+        <button class="btn btn-primary btn-full" onclick="adminLogin()">Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     VIEW: Admin Dashboard
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="view" id="view-admin">
+  <div class="header">
+    <div class="header-brand">
+      <div class="company">First Tier Rentals</div>
+      <div class="portal">Admin Dashboard</div>
+    </div>
+    <div class="header-user">
+      <button class="btn btn-ghost btn-sm" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs" id="admin-tabs">
+      <div class="tab active" data-tab="a-workorders" onclick="adminTab('a-workorders')">Work Orders</div>
+      <div class="tab" data-tab="a-techs" onclick="adminTab('a-techs')">Technicians</div>
+    </div>
+
+    <!-- Work Orders tab -->
+    <div class="tab-content active" id="tc-a-workorders">
+
+      <!-- Stats row -->
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="stat-open">—</div><div class="stat-lbl">Open</div></div>
+        <div class="stat"><div class="stat-num" id="stat-completed">—</div><div class="stat-lbl">Completed</div></div>
+        <div class="stat"><div class="stat-num" id="stat-total">—</div><div class="stat-lbl">Total</div></div>
+      </div>
+
+      <!-- Create Work Order -->
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:18px;color:var(--navy)">Create Work Order in Rentvine</h3>
+        <div id="create-wo-alert"></div>
+        <div class="form-group">
+          <label>Property address <span class="req">*</span></label>
+          <input type="text" id="wo-address" placeholder="123 Main St, Windermere FL">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Job type <span class="req">*</span></label>
+            <select id="wo-type">
+              <option value="">-- Select --</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>HVAC</option>
+              <option>Appliance</option>
+              <option>Landscaping</option>
+              <option>Turnover / Make-ready</option>
+              <option>Inspection</option>
+              <option>General repair</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assign to</label>
+            <select id="wo-assign">
+              <option value="">— Unassigned —</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Scheduled date</label>
+            <input type="date" id="wo-date">
+          </div>
+          <div class="form-group">
+            <label>Scheduled time</label>
+            <input type="time" id="wo-time">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description / instructions</label>
+          <textarea id="wo-desc" placeholder="What needs to be done, access codes, tenant contact, special instructions…"></textarea>
+        </div>
+        <button class="btn btn-primary" id="create-wo-btn" onclick="createWorkOrder()">Create Work Order in Rentvine</button>
+      </div>
+
+      <!-- WO List filters -->
+      <div class="filters">
+        <button class="btn btn-ghost btn-sm" onclick="filterWO('open')" id="f-open">Open</button>
+        <button class="btn btn-primary btn-sm" onclick="filterWO('completed')" id="f-completed">Completed</button>
+        <button class="btn btn-ghost btn-sm" onclick="filterWO('')" id="f-all">All</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadAdminWOs()" style="margin-left:auto">↻ Refresh</button>
+      </div>
+
+      <div id="admin-wo-list" class="wo-list">
+        <div class="loading"><span class="spinner"></span>Loading…</div>
+      </div>
+    </div>
+
+    <!-- Technicians tab -->
+    <div class="tab-content" id="tc-a-techs">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:18px;color:var(--navy)">Add Technician</h3>
+        <p style="font-size:13px;color:var(--gray-500);margin-bottom:16px">
+          Technicians are configured via the <code>TECHS_CONFIG</code> environment variable in Netlify.
+          Update it to add, remove, or change PINs — no code changes needed.
+        </p>
+        <div style="background:var(--gray-50);border-radius:8px;padding:16px;font-size:13px;color:var(--gray-700)">
+          <strong>Format (paste into Netlify → Site settings → Env vars → TECHS_CONFIG):</strong>
+          <pre style="margin-top:8px;overflow-x:auto;white-space:pre-wrap;font-family:monospace;font-size:12px">[{"id":1,"name":"Darren","pin":"1234"},{"id":2,"name":"Emma","pin":"5678"},{"id":3,"name":"Rafael","pin":"9012"}]</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:16px;color:var(--navy)">Current Technicians</h3>
+        <div id="admin-tech-list"><div class="loading"><span class="spinner"></span>Loading…</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     JavaScript
+═══════════════════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let currentTech   = null;
+let workOrders    = [];   // tech's open WOs from Rentvine
+let allWOs        = [];   // admin WO list cache
+let myJobsToday   = [];   // tech's submitted jobs this session
+let photoFiles    = [];
+let matCount      = 0;
+let woFilter      = 'open';
+
+// ─── API ──────────────────────────────────────────────────────────────────────
+async function api(action, data = {}) {
+  const res = await fetch('/.netlify/functions/rentvine-proxy', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, ...data })
+  });
+  const json = await res.json().catch(() => ({ error: res.statusText }));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json;
+}
+
+// ─── View switching ───────────────────────────────────────────────────────────
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── PIN pad ──────────────────────────────────────────────────────────────────
+let pin = '';
+
+function pinReset() { pin = ''; renderPin(); }
+
+function renderPin() {
+  const el = document.getElementById('pin-display');
+  el.classList.remove('error');
+  el.textContent = pin.length ? '●'.repeat(pin.length) : '';
+}
+
+function pinPress(k) {
+  if (k === '⌫')   pin = pin.slice(0, -1);
+  else if (k === 'CLR') pin = '';
+  else if (pin.length < 4) pin += k;
+  renderPin();
+  if (pin.length === 4) doTechLogin();
+}
+
+async function doTechLogin() {
+  const name = document.getElementById('tech-select').value;
+  if (!name) { pin = ''; renderPin(); return; }
+  try {
+    const res = await api('techLogin', { name, pin });
+    currentTech = res.tech;
+    document.getElementById('tech-name-display').textContent = currentTech.name;
+    pin = '';
+    renderPin();
+    loadTechDashboard();
+    showView('view-tech');
+  } catch {
+    const el = document.getElementById('pin-display');
+    el.classList.add('error');
+    el.textContent = 'Wrong PIN';
+    setTimeout(() => { pin = ''; renderPin(); }, 1500);
+  }
+}
+
+function techLogout() { currentTech = null; pin = ''; renderPin(); showView('view-login'); }
+
+// ─── Load tech name options ────────────────────────────────────────────────────
+async function loadTechNames() {
+  try {
+    const res = await api('getTechs');
+    const sel = document.getElementById('tech-select');
+    const woSel = document.getElementById('wo-assign');
+    (res.techs || []).forEach(t => {
+      sel.innerHTML += `<option value="${t.name}">${t.name}</option>`;
+      woSel.innerHTML += `<option value="${t.name}">${t.name}</option>`;
+    });
+  } catch (e) {
+    console.warn('Could not load techs:', e.message);
+  }
+}
+
+// ─── Tech dashboard ───────────────────────────────────────────────────────────
+function techTab(id) {
+  document.querySelectorAll('#tech-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  document.querySelectorAll('#view-tech .tab-content').forEach(c => c.classList.toggle('active', c.id === `tc-${id}`));
+  if (id === 'my-jobs') renderMyJobs();
+}
+
+async function loadTechDashboard() {
+  const container = document.getElementById('tech-wo-list');
+  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loading…</div>';
+  try {
+    const data = await api('listWorkOrders', { status: 'open' });
+    // Rentvine returns data in data.data or similar — handle multiple shapes
+    const list = Array.isArray(data) ? data
+                : Array.isArray(data.data) ? data.data
+                : Array.isArray(data.work_orders) ? data.work_orders
+                : [];
+
+    // Filter for this tech — Rentvine may assign via vendor or we embed name in description/notes
+    workOrders = list.filter(wo => {
+      const haystack = [
+        wo.assigned_to, wo.assignee, wo.assigned_vendor,
+        wo.description, wo.notes, wo.technician, wo.vendor_name
+      ].filter(Boolean).join(' ').toLowerCase();
+      return haystack.includes(currentTech.name.toLowerCase());
+    });
+
+    renderTechWOs(container);
+  } catch (e) {
+    container.innerHTML = `<div class="alert alert-error">Error loading work orders: ${e.message}</div>`;
+  }
+}
+
+function renderTechWOs(container) {
+  if (!workOrders.length) {
+    container.innerHTML = '<div class="empty">No open work orders assigned to you right now.</div>';
+    return;
+  }
+  container.innerHTML = workOrders.map(wo => {
+    const id    = wo.id || wo.work_order_id;
+    const num   = wo.work_order_number || wo.number || id;
+    const addr  = wo.property_address || wo.address || wo.location || extractAddress(wo);
+    const type  = wo.work_order_type || wo.type || wo.category || '';
+    const sched = wo.scheduled_start ? new Date(wo.scheduled_start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    return `<div class="wo-card" onclick="startFromWO('${id}','${num}','${esc(addr)}','${esc(type)}')">
+      <div class="wo-head">
+        <span class="wo-num">WO #${num}</span>
+        <span class="badge badge-open">Open</span>
+      </div>
+      <div class="wo-addr">${addr || 'No address'}</div>
+      <div class="wo-meta">${[type, sched].filter(Boolean).join(' · ')}</div>
+    </div>`;
+  }).join('');
+}
+
+function extractAddress(wo) {
+  // Try to pull address from notes if field isn't directly present
+  const m = (wo.notes || wo.description || '').match(/Property:\s*([^\n|]+)/i);
+  return m ? m[1].trim() : '';
+}
+
+function startFromWO(id, num, addr, type) {
+  document.getElementById('job-wo-id').value  = id;
+  document.getElementById('job-wo-ref').value  = num;
+  document.getElementById('job-address').value = addr;
+  const typeEl = document.getElementById('job-type');
+  for (const opt of typeEl.options) { if (opt.value === type) { typeEl.value = type; break; } }
+  techTab('log-job');
+}
+
+// ─── Log a Job ────────────────────────────────────────────────────────────────
+function addMaterial() {
+  const id = ++matCount;
+  const row = document.createElement('div');
+  row.className = 'mat-row';
+  row.id = `mat-${id}`;
+  row.innerHTML = `
+    <input type="text"   placeholder="Item name"  id="mat-name-${id}">
+    <input type="number" placeholder="1"  min="1" id="mat-qty-${id}"  value="1">
+    <input type="number" placeholder="0.00" min="0" step="0.01" id="mat-cost-${id}">
+    <button class="mat-del" onclick="removeMaterial(${id})">×</button>`;
+  document.getElementById('mat-list').appendChild(row);
+}
+
+function removeMaterial(id) {
+  document.getElementById(`mat-${id}`)?.remove();
+}
+
+function getMaterials() {
+  const mats = [];
+  document.querySelectorAll('#mat-list .mat-row').forEach(row => {
+    const id   = row.id.replace('mat-', '');
+    const name = document.getElementById(`mat-name-${id}`)?.value?.trim();
+    const qty  = document.getElementById(`mat-qty-${id}`)?.value;
+    const cost = document.getElementById(`mat-cost-${id}`)?.value;
+    if (name) mats.push({ name, qty: parseFloat(qty) || 1, cost: parseFloat(cost) || 0 });
+  });
+  return mats;
+}
+
+function addPhotos(input) {
+  for (const f of input.files) {
+    photoFiles.push(f);
+    const img = document.createElement('img');
+    img.className = 'photo-thumb';
+    img.src = URL.createObjectURL(f);
+    document.getElementById('photo-list').insertBefore(img, document.querySelector('.photo-add'));
+  }
+  input.value = '';
+}
+
+async function submitJob() {
+  const woRef    = document.getElementById('job-wo-ref').value.trim();
+  const woId     = document.getElementById('job-wo-id').value.trim();
+  const address  = document.getElementById('job-address').value.trim();
+  const timeIn   = document.getElementById('job-time-in').value;
+  const timeOut  = document.getElementById('job-time-out').value;
+  const jobType  = document.getElementById('job-type').value;
+  const mileage  = document.getElementById('job-mileage').value;
+  const notes    = document.getElementById('job-notes').value.trim();
+  const materials = getMaterials();
+  const alertEl  = document.getElementById('job-alert');
+  const isTurnover = jobType === 'Turnover / Make-ready';
+
+  if (!woRef && !address) { alertEl.innerHTML = '<div class="alert alert-error">Work order # or address is required.</div>'; return; }
+  if (!address)            { alertEl.innerHTML = '<div class="alert alert-error">Property address is required.</div>'; return; }
+  if (!timeIn || !timeOut) { alertEl.innerHTML = '<div class="alert alert-error">Time in and time out are required.</div>'; return; }
+  if (!jobType)            { alertEl.innerHTML = '<div class="alert alert-error">Please select a job type.</div>'; return; }
+  alertEl.innerHTML = '';
+
+  const btn = document.getElementById('submit-job-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Submitting…';
+
+  try {
+    const res = await api('closeWorkOrder', {
+      workOrderId: woId || null,
+      workOrderRef: woRef,
+      techName: currentTech.name,
+      address, jobType, timeIn, timeOut,
+      mileage: parseFloat(mileage) || 0,
+      materials, notes, isTurnover
+    });
+
+    // Add to local session log
+    myJobsToday.unshift({ woRef, address, jobType, timeIn, timeOut, submittedAt: new Date().toLocaleTimeString() });
+
+    // Reset form
+    ['job-wo-ref','job-wo-id','job-address','job-notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('job-time-in').value  = '';
+    document.getElementById('job-time-out').value = '';
+    document.getElementById('job-type').value     = '';
+    document.getElementById('job-mileage').value  = '0';
+    document.getElementById('mat-list').innerHTML = '';
+    matCount = 0; photoFiles = [];
+    const addBtn = document.querySelector('.photo-add');
+    document.querySelectorAll('.photo-thumb').forEach(el => el.remove());
+
+    alertEl.innerHTML = '<div class="alert alert-success">✓ Job logged! Rentvine updated and approval email sent.</div>';
+    setTimeout(() => alertEl.innerHTML = '', 6000);
+
+    // Reload work orders
+    loadTechDashboard();
+  } catch (e) {
+    alertEl.innerHTML = `<div class="alert alert-error">Error: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Submit Job Log';
+  }
+}
+
+function renderMyJobs() {
+  const el = document.getElementById('my-jobs-list');
+  if (!myJobsToday.length) { el.innerHTML = '<div class="empty">No jobs logged yet this session.</div>'; return; }
+  el.innerHTML = myJobsToday.map(j => `
+    <div class="wo-card" style="cursor:default">
+      <div class="wo-head">
+        <span class="wo-num">WO ${j.woRef || '—'}</span>
+        <span class="badge badge-completed">Submitted</span>
+      </div>
+      <div class="wo-addr">${j.address}</div>
+      <div class="wo-meta">${j.jobType} · ${j.timeIn}–${j.timeOut} · logged at ${j.submittedAt}</div>
+    </div>`).join('');
+}
+
+// ─── Admin login ──────────────────────────────────────────────────────────────
+async function adminLogin() {
+  const pw    = document.getElementById('admin-pw').value;
+  const alert = document.getElementById('admin-login-alert');
+  try {
+    await api('adminLogin', { password: pw });
+    document.getElementById('admin-pw').value = '';
+    alert.innerHTML = '';
+    loadAdminDashboard();
+    showView('view-admin');
+  } catch {
+    alert.innerHTML = '<div class="alert alert-error">Invalid password.</div>';
+  }
+}
+
+function adminLogout() { showView('view-login'); }
+
+// ─── Admin dashboard ──────────────────────────────────────────────────────────
+function adminTab(id) {
+  document.querySelectorAll('#admin-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  document.querySelectorAll('#view-admin .tab-content').forEach(c => c.classList.toggle('active', c.id === `tc-${id}`));
+  if (id === 'a-techs') loadAdminTechs();
+}
+
+async function loadAdminDashboard() {
+  loadAdminWOs();
+}
+
+async function loadAdminWOs() {
+  const container = document.getElementById('admin-wo-list');
+  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loading…</div>';
+  try {
+    const data = await api('listWorkOrders', {});
+    allWOs = Array.isArray(data) ? data
+           : Array.isArray(data.data) ? data.data
+           : Array.isArray(data.work_orders) ? data.work_orders
+           : [];
+    renderAdminStats();
+    renderAdminWOs();
+  } catch (e) {
+    container.innerHTML = `<div class="alert alert-error">Error: ${e.message}</div>`;
+  }
+}
+
+function renderAdminStats() {
+  const open  = allWOs.filter(wo => isOpen(wo)).length;
+  const done  = allWOs.filter(wo => !isOpen(wo)).length;
+  document.getElementById('stat-open').textContent      = open;
+  document.getElementById('stat-completed').textContent = done;
+  document.getElementById('stat-total').textContent     = allWOs.length;
+}
+
+function isOpen(wo) {
+  const s = (wo.status || wo.work_order_status || '').toLowerCase();
+  return !s || s === 'open' || s === 'new' || s === 'in_progress' || s === 'pending';
+}
+
+function filterWO(status) {
+  woFilter = status;
+  ['f-open','f-completed','f-all'].forEach(id => document.getElementById(id).className = 'btn btn-ghost btn-sm');
+  const map = { open: 'f-open', completed: 'f-completed', '': 'f-all' };
+  if (map[status]) document.getElementById(map[status]).className = 'btn btn-primary btn-sm';
+  renderAdminWOs();
+}
+
+function renderAdminWOs() {
+  const container = document.getElementById('admin-wo-list');
+  let list = allWOs;
+  if (woFilter === 'open')      list = list.filter(wo =>  isOpen(wo));
+  if (woFilter === 'completed') list = list.filter(wo => !isOpen(wo));
+
+  if (!list.length) { container.innerHTML = '<div class="empty">No work orders found.</div>'; return; }
+  container.innerHTML = list.map(wo => {
+    const id    = wo.id || wo.work_order_id;
+    const num   = wo.work_order_number || wo.number || id;
+    const addr  = wo.property_address || wo.address || wo.location || extractAddress(wo);
+    const type  = wo.work_order_type || wo.type || wo.category || '';
+    const sched = wo.scheduled_start ? new Date(wo.scheduled_start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    const open  = isOpen(wo);
+    const assign = wo.assigned_to || wo.assignee || wo.assigned_vendor || extractAssigned(wo) || '—';
+    return `<div class="wo-card" style="cursor:default">
+      <div class="wo-head">
+        <span class="wo-num">WO #${num}</span>
+        <span class="badge ${open ? 'badge-open' : 'badge-completed'}">${open ? 'Open' : 'Completed'}</span>
+      </div>
+      <div class="wo-addr">${addr || 'No address'}</div>
+      <div class="wo-meta">${[type, assign !== '—' ? 'Assigned: '+assign : '', sched].filter(Boolean).join(' · ')}</div>
+    </div>`;
+  }).join('');
+}
+
+function extractAssigned(wo) {
+  const m = (wo.notes || wo.description || '').match(/Assigned:\s*([^\n|]+)/i);
+  return m ? m[1].trim() : '';
+}
+
+async function createWorkOrder() {
+  const address  = document.getElementById('wo-address').value.trim();
+  const jobType  = document.getElementById('wo-type').value;
+  const assignTo = document.getElementById('wo-assign').value;
+  const date     = document.getElementById('wo-date').value;
+  const time     = document.getElementById('wo-time').value;
+  const desc     = document.getElementById('wo-desc').value.trim();
+  const alertEl  = document.getElementById('create-wo-alert');
+  const btn      = document.getElementById('create-wo-btn');
+
+  if (!address) { alertEl.innerHTML = '<div class="alert alert-error">Property address is required.</div>'; return; }
+  if (!jobType) { alertEl.innerHTML = '<div class="alert alert-error">Job type is required.</div>'; return; }
+  alertEl.innerHTML = '';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Creating…';
+
+  try {
+    const res = await api('createWorkOrder', { address, jobType, assignedTo: assignTo, scheduledDate: date, scheduledTime: time, description: desc });
+    alertEl.innerHTML = '<div class="alert alert-success">✓ Work order created in Rentvine!</div>';
+    ['wo-address','wo-desc'].forEach(id => document.getElementById(id).value = '');
+    ['wo-type','wo-assign'].forEach(id => document.getElementById(id).value = '');
+    ['wo-date','wo-time'].forEach(id => document.getElementById(id).value = '');
+    setTimeout(() => alertEl.innerHTML = '', 5000);
+    loadAdminWOs();
+  } catch (e) {
+    alertEl.innerHTML = `<div class="alert alert-error">Error: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Create Work Order in Rentvine';
+  }
+}
+
+async function loadAdminTechs() {
+  const el = document.getElementById('admin-tech-list');
+  try {
+    const res = await api('getTechs');
+    const techs = res.techs || [];
+    if (!techs.length) { el.innerHTML = '<div class="empty">No technicians configured.</div>'; return; }
+    el.innerHTML = techs.map(t => `
+      <div class="tech-row">
+        <div class="tech-info">
+          <div class="tech-name">${t.name}</div>
+          <div class="tech-pin">PIN set via TECHS_CONFIG env var</div>
+        </div>
+        <span class="badge badge-open" style="background:#dbeafe;color:#1d4ed8">Active</span>
+      </div>`).join('');
+  } catch (e) {
+    el.innerHTML = `<div class="alert alert-error">Error: ${e.message}</div>`;
+  }
+}
+
+// ─── Utility ──────────────────────────────────────────────────────────────────
+function esc(s) { return (s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+loadTechNames();
+</script>
+</body>
+</html>
