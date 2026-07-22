@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-  <title>First Tier Rentals â Maintenance Portal</title>
+  <title>First Tier Rentals — Maintenance Portal</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -35,7 +35,7 @@
       font-size: 15px;
     }
 
-    /* ââ Layout ââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Layout ──────────────────────────────────────────────── */
     .view { display: none; }
     .view.active { display: block; }
 
@@ -59,7 +59,7 @@
 
     .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
 
-    /* ââ Buttons âââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Buttons ─────────────────────────────────────────────── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 18px; border: none; border-radius: 8px;
@@ -79,10 +79,10 @@
     .btn-full { width: 100%; }
     .btn-link { background: none; border: none; color: var(--navy); font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
 
-    /* ââ Cards âââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Cards ───────────────────────────────────────────────── */
     .card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
 
-    /* ââ Forms âââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Forms ───────────────────────────────────────────────── */
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
     .form-group label .req { color: var(--red); }
@@ -98,7 +98,7 @@
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 
-    /* ââ Tabs ââââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Tabs ────────────────────────────────────────────────── */
     .tabs { display: flex; border-bottom: 2px solid var(--gray-200); margin-bottom: 24px; gap: 4px; overflow-x: auto; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
@@ -112,7 +112,7 @@
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* ââ Login screen âââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Login screen ─────────────────────────────────────────── */
     .view.login-wrap { display: none; }
     .view.login-wrap.active { display: flex; min-height: 100vh; flex-direction: column; }
     .login-wrap { min-height: 100vh; display: flex; flex-direction: column; }
@@ -141,7 +141,7 @@
     .pin-btn.del { font-size: 16px; color: var(--gray-500); }
     .pin-btn.clr { font-size: 13px; color: var(--red); }
 
-    /* ââ Work order cards âââââââââââââââââââââââââââââââââââââââ */
+    /* ── Work order cards ─────────────────────────────────────── */
     .wo-list { display: flex; flex-direction: column; gap: 10px; }
     .wo-card {
       background: white; border: 1.5px solid var(--gray-200); border-radius: var(--radius);
@@ -160,26 +160,26 @@
     .badge-completed { background: #dcfce7; color: #166534; }
     .badge-progress  { background: #dbeafe; color: #1d4ed8; }
 
-    /* ââ Stats âââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Stats ───────────────────────────────────────────────── */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
     .stat { background: white; border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); }
     .stat-num { font-size: 38px; font-weight: 800; color: var(--navy); line-height: 1; }
     .stat-lbl { font-size: 12px; color: var(--gray-500); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
 
-    /* ââ Table âââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Table ───────────────────────────────────────────────── */
     .tbl-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     thead th { background: var(--gray-50); padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid var(--gray-200); }
     tbody td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
     tbody tr:hover td { background: var(--gray-50); }
 
-    /* ââ Materials rows ââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Materials rows ──────────────────────────────────────── */
     .mat-row { display: grid; grid-template-columns: 1fr 80px 100px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
     .mat-row input { padding: 7px 10px; border: 1.5px solid var(--gray-200); border-radius: 7px; font-size: 13px; }
     .mat-row input:focus { outline: none; border-color: var(--navy); }
     .mat-del { width: 36px; height: 36px; border: none; background: #fee2e2; color: var(--red); border-radius: 7px; cursor: pointer; font-size: 16px; }
 
-    /* ââ Photo strip âââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Photo strip ─────────────────────────────────────────── */
     .photo-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .photo-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--gray-200); }
     .photo-add {
@@ -189,7 +189,7 @@
     }
     .photo-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
-    /* ââ Alerts ââââââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Alerts ──────────────────────────────────────────────── */
     .alert { padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
@@ -199,7 +199,7 @@
     .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--gray-200); border-top-color: var(--navy); border-radius: 50%; animation: spin .7s linear infinite; margin-right: 8px; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ââ Filters bar ââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Filters bar ──────────────────────────────────────────── */
     .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
     .filters select, .filters input[type=date] {
       padding: 7px 10px; border: 1.5px solid var(--gray-200);
@@ -207,13 +207,13 @@
     }
     .filters select:focus, .filters input[type=date]:focus { outline: none; border-color: var(--navy); }
 
-    /* ââ Tech mgmt rows ââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Tech mgmt rows ──────────────────────────────────────── */
     .tech-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
     .tech-row:last-child { border: none; }
     .tech-info .tech-name { font-weight: 600; }
     .tech-info .tech-pin  { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
 
-    /* ââ Responsive ââââââââââââââââââââââââââââââââââââââââââââ */
+    /* ── Responsive ──────────────────────────────────────────── */
     @media (max-width: 600px) {
       .form-row, .form-row-3 { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(3, 1fr); }
@@ -224,9 +224,9 @@
 </head>
 <body>
 
-<!-- âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+<!-- ═══════════════════════════════════════════════════════════════════════════
      VIEW: Tech Login
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+═══════════════════════════════════════════════════════════════════════════ -->
 <div class="view active login-wrap" id="view-login">
   <div class="login-header">
     <div class="co">First Tier Rentals</div>
@@ -238,7 +238,7 @@
 
       <div class="form-group">
         <select id="tech-select" onchange="pinReset()">
-          <option value="">â Select your name â</option>
+          <option value="">— Select your name —</option>
         </select>
       </div>
 
@@ -254,21 +254,21 @@
         <button class="pin-btn" onclick="pinPress('7')">7</button>
         <button class="pin-btn" onclick="pinPress('8')">8</button>
         <button class="pin-btn" onclick="pinPress('9')">9</button>
-        <button class="pin-btn del" onclick="pinPress('â«')">â«</button>
+        <button class="pin-btn del" onclick="pinPress('⌫')">⌫</button>
         <button class="pin-btn" onclick="pinPress('0')">0</button>
         <button class="pin-btn clr" onclick="pinPress('CLR')">CLR</button>
       </div>
 
       <div style="text-align:right; margin-top:8px">
-        <button class="btn-link" onclick="showView('view-admin-login')">Admin â</button>
+        <button class="btn-link" onclick="showView('view-admin-login')">Admin →</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+<!-- ═══════════════════════════════════════════════════════════════════════════
      VIEW: Tech Dashboard
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+═══════════════════════════════════════════════════════════════════════════ -->
 <div class="view" id="view-tech">
   <div class="header">
     <div class="header-brand">
@@ -291,7 +291,7 @@
     <!-- Work Orders tab -->
     <div class="tab-content active" id="tc-work-orders">
       <div id="tech-wo-list" class="wo-list">
-        <div class="loading"><span class="spinner"></span>Loadingâ¦</div>
+        <div class="loading"><span class="spinner"></span>Loading…</div>
       </div>
     </div>
 
@@ -303,7 +303,7 @@
           <label>Work Order # or description <span class="req">*</span></label>
           <input type="text" id="job-wo-ref" placeholder="e.g. 1042 or Kitchen faucet leak">
         </div>
-        <!-- hidden â set when started from a WO card -->
+        <!-- hidden — set when started from a WO card -->
         <input type="hidden" id="job-wo-id">
 
         <div class="form-group">
@@ -357,7 +357,7 @@
 
         <div class="form-group">
           <label>Notes</label>
-          <textarea id="job-notes" placeholder="What was done, issues found, parts to order, follow-up neededâ¦"></textarea>
+          <textarea id="job-notes" placeholder="What was done, issues found, parts to order, follow-up needed…"></textarea>
         </div>
 
         <div class="form-group">
@@ -385,9 +385,9 @@
   </div>
 </div>
 
-<!-- âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+<!-- ═══════════════════════════════════════════════════════════════════════════
      VIEW: Admin Login
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+═══════════════════════════════════════════════════════════════════════════ -->
 <div class="view login-wrap" id="view-admin-login">
   <div class="login-header">
     <div class="co">First Tier Rentals</div>
@@ -402,16 +402,16 @@
         <input type="password" id="admin-pw" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') adminLogin()">
       </div>
       <div style="display:flex;gap:10px;margin-top:8px">
-        <button class="btn btn-ghost" onclick="showView('view-login')">â Back</button>
+        <button class="btn btn-ghost" onclick="showView('view-login')">← Back</button>
         <button class="btn btn-primary btn-full" onclick="adminLogin()">Login</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+<!-- ═══════════════════════════════════════════════════════════════════════════
      VIEW: Admin Dashboard
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+═══════════════════════════════════════════════════════════════════════════ -->
 <div class="view" id="view-admin">
   <div class="header">
     <div class="header-brand">
@@ -434,9 +434,9 @@
 
       <!-- Stats row -->
       <div class="stats">
-        <div class="stat"><div class="stat-num" id="stat-open">â</div><div class="stat-lbl">Open</div></div>
-        <div class="stat"><div class="stat-num" id="stat-completed">â</div><div class="stat-lbl">Completed</div></div>
-        <div class="stat"><div class="stat-num" id="stat-total">â</div><div class="stat-lbl">Total</div></div>
+        <div class="stat"><div class="stat-num" id="stat-open">—</div><div class="stat-lbl">Open</div></div>
+        <div class="stat"><div class="stat-num" id="stat-completed">—</div><div class="stat-lbl">Completed</div></div>
+        <div class="stat"><div class="stat-num" id="stat-total">—</div><div class="stat-lbl">Total</div></div>
       </div>
 
       <!-- Create Work Order -->
@@ -446,7 +446,7 @@
         <div class="form-group">
           <label>Property <span class="req">*</span></label>
           <select id="wo-property" onchange="onPropertySelect()">
-            <option value="">â Loading propertiesâ¦ â</option>
+            <option value="">— Loading properties… —</option>
           </select>
         </div>
         <div class="form-row">
@@ -468,7 +468,7 @@
           <div class="form-group">
             <label>Assign to</label>
             <select id="wo-assign">
-              <option value="">â Unassigned â</option>
+              <option value="">— Unassigned —</option>
             </select>
           </div>
         </div>
@@ -484,7 +484,7 @@
         </div>
         <div class="form-group">
           <label>Description / instructions</label>
-          <textarea id="wo-desc" placeholder="What needs to be done, access codes, tenant contact, special instructionsâ¦"></textarea>
+          <textarea id="wo-desc" placeholder="What needs to be done, access codes, tenant contact, special instructions…"></textarea>
         </div>
         <button class="btn btn-primary" id="create-wo-btn" onclick="createWorkOrder()">Create Work Order in Rentvine</button>
       </div>
@@ -494,11 +494,11 @@
         <button class="btn btn-ghost btn-sm" onclick="filterWO('open')" id="f-open">Open</button>
         <button class="btn btn-primary btn-sm" onclick="filterWO('completed')" id="f-completed">Completed</button>
         <button class="btn btn-ghost btn-sm" onclick="filterWO('')" id="f-all">All</button>
-        <button class="btn btn-ghost btn-sm" onclick="loadAdminWOs()" style="margin-left:auto">â» Refresh</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadAdminWOs()" style="margin-left:auto">↻ Refresh</button>
       </div>
 
       <div id="admin-wo-list" class="wo-list">
-        <div class="loading"><span class="spinner"></span>Loadingâ¦</div>
+        <div class="loading"><span class="spinner"></span>Loading…</div>
       </div>
     </div>
 
@@ -508,29 +508,29 @@
         <h3 style="font-size:15px;margin-bottom:18px;color:var(--navy)">Add Technician</h3>
         <p style="font-size:13px;color:var(--gray-500);margin-bottom:16px">
           Technicians are configured via the <code>TECHS_CONFIG</code> environment variable in Netlify.
-          Update it to add, remove, or change PINs â no code changes needed.
+          Update it to add, remove, or change PINs — no code changes needed.
         </p>
         <div style="background:var(--gray-50);border-radius:8px;padding:16px;font-size:13px;color:var(--gray-700)">
-          <strong>Format (paste into Netlify â Site settings â Env vars â TECHS_CONFIG):</strong>
+          <strong>Format (paste into Netlify → Site settings → Env vars → TECHS_CONFIG):</strong>
           <pre style="margin-top:8px;overflow-x:auto;white-space:pre-wrap;font-family:monospace;font-size:12px">[{"id":1,"name":"Darren","pin":"1234"},{"id":2,"name":"Emma","pin":"5678"},{"id":3,"name":"Rafael","pin":"9012"}]</pre>
         </div>
       </div>
 
       <div class="card">
         <h3 style="font-size:15px;margin-bottom:16px;color:var(--navy)">Current Technicians</h3>
-        <div id="admin-tech-list"><div class="loading"><span class="spinner"></span>Loadingâ¦</div></div>
+        <div id="admin-tech-list"><div class="loading"><span class="spinner"></span>Loading…</div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+<!-- ═══════════════════════════════════════════════════════════════════════════
      JavaScript
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+═══════════════════════════════════════════════════════════════════════════ -->
 <script>
 'use strict';
 
-// âââ State ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── State ────────────────────────────────────────────────────────────────────
 let currentTech   = null;
 let workOrders    = [];   // tech's open WOs from Rentvine
 let allWOs        = [];   // admin WO list cache
@@ -539,7 +539,7 @@ let photoFiles    = [];
 let matCount      = 0;
 let woFilter      = 'open';
 
-// âââ API ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── API ──────────────────────────────────────────────────────────────────────
 async function api(action, data = {}) {
   const res = await fetch('/.netlify/functions/rentvine-proxy', {
     method: 'POST',
@@ -551,14 +551,14 @@ async function api(action, data = {}) {
   return json;
 }
 
-// âââ View switching âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── View switching ───────────────────────────────────────────────────────────
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
 
-// âââ PIN pad ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── PIN pad ──────────────────────────────────────────────────────────────────
 let pin = '';
 
 function pinReset() { pin = ''; renderPin(); }
@@ -566,11 +566,11 @@ function pinReset() { pin = ''; renderPin(); }
 function renderPin() {
   const el = document.getElementById('pin-display');
   el.classList.remove('error');
-  el.textContent = pin.length ? 'â'.repeat(pin.length) : '';
+  el.textContent = pin.length ? '●'.repeat(pin.length) : '';
 }
 
 function pinPress(k) {
-  if (k === 'â«')   pin = pin.slice(0, -1);
+  if (k === '⌫')   pin = pin.slice(0, -1);
   else if (k === 'CLR') pin = '';
   else if (pin.length < 4) pin += k;
   renderPin();
@@ -598,7 +598,7 @@ async function doTechLogin() {
 
 function techLogout() { currentTech = null; pin = ''; renderPin(); showView('view-login'); }
 
-// âââ Load tech name options ââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Load tech name options ────────────────────────────────────────────────────
 async function loadTechNames() {
   try {
     const res = await api('getTechs');
@@ -613,7 +613,7 @@ async function loadTechNames() {
   }
 }
 
-// âââ Tech dashboard âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Tech dashboard ───────────────────────────────────────────────────────────
 function techTab(id) {
   document.querySelectorAll('#tech-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
   document.querySelectorAll('#view-tech .tab-content').forEach(c => c.classList.toggle('active', c.id === `tc-${id}`));
@@ -622,21 +622,18 @@ function techTab(id) {
 
 async function loadTechDashboard() {
   const container = document.getElementById('tech-wo-list');
-  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loadingâ¦</div>';
+  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loading...</div>';
   try {
     const data = await api('listWorkOrders', { status: 'open' });
-    // Rentvine returns data in data.data or similar â handle multiple shapes
-    const list = Array.isArray(data) ? data
-                : Array.isArray(data.data) ? data.data
-                : Array.isArray(data.work_orders) ? data.work_orders
-                : [];
+    const raw = Array.isArray(data) ? data
+              : Array.isArray(data.data) ? data.data
+              : [];
+    // Rentvine wraps each WO in { workOrder: {...}, contact: {...} }
+    const list = raw.map(normalizeWO);
 
-    // Filter for this tech â Rentvine may assign via vendor or we embed name in description/notes
+    // Filter for this tech — name appears in notes ("Assigned: TechName") or vendor contact
     workOrders = list.filter(wo => {
-      const haystack = [
-        wo.assigned_to, wo.assignee, wo.assigned_vendor,
-        wo.description, wo.notes, wo.technician, wo.vendor_name
-      ].filter(Boolean).join(' ').toLowerCase();
+      const haystack = [wo.description, wo.notes, wo.vendorName].filter(Boolean).join(' ').toLowerCase();
       return haystack.includes(currentTech.name.toLowerCase());
     });
 
@@ -652,26 +649,52 @@ function renderTechWOs(container) {
     return;
   }
   container.innerHTML = workOrders.map(wo => {
-    const id    = wo.id || wo.work_order_id;
-    const num   = wo.work_order_number || wo.number || id;
-    const addr  = wo.property_address || wo.address || wo.location || extractAddress(wo);
-    const type  = wo.work_order_type || wo.type || wo.category || '';
-    const sched = wo.scheduled_start ? new Date(wo.scheduled_start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    const id    = wo.id;
+    const num   = wo.number || id;
+    const addr  = woAddress(wo);
+    const type  = wo.type || '';
+    const sched = wo.scheduledStart ? new Date(wo.scheduledStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
     return `<div class="wo-card" onclick="startFromWO('${id}','${num}','${esc(addr)}','${esc(type)}')">
       <div class="wo-head">
         <span class="wo-num">WO #${num}</span>
         <span class="badge badge-open">Open</span>
       </div>
       <div class="wo-addr">${addr || 'No address'}</div>
-      <div class="wo-meta">${[type, sched].filter(Boolean).join(' Â· ')}</div>
+      <div class="wo-meta">${[type, sched].filter(Boolean).join(' - ')}</div>
     </div>`;
   }).join('');
 }
 
+function normalizeWO(item) {
+  // Rentvine returns { workOrder: {...}, contact: {...} }
+  const wo = item.workOrder || item;
+  return {
+    id:           wo.workOrderID,
+    number:       wo.workOrderNumber,
+    propertyID:   wo.propertyID,
+    status:       wo.primaryWorkOrderStatusID,
+    description:  wo.description || '',
+    notes:        wo.notes || '',
+    type:         wo.workOrderType || '',
+    scheduledStart: wo.appointmentWindowStartDateTime || null,
+    vendorName:   item.contact?.name || '',
+  };
+}
+
+function woAddress(wo) {
+  // Try property map first
+  if (window.__propMap && wo.propertyID && window.__propMap[wo.propertyID]) {
+    const p = window.__propMap[wo.propertyID];
+    return `${p.address || ''}${p.city ? ', ' + p.city : ''}`.trim();
+  }
+  // Fall back to parsing description (our format: "[JobType] Address")
+  const m = (wo.description || '').match(/^\[[^\]]+\]\s*(.+)/);
+  if (m) return m[1].trim();
+  return '';
+}
+
 function extractAddress(wo) {
-  // Try to pull address from notes if field isn't directly present
-  const m = (wo.notes || wo.description || '').match(/Property:\s*([^\n|]+)/i);
-  return m ? m[1].trim() : '';
+  return woAddress(wo);
 }
 
 function startFromWO(id, num, addr, type) {
@@ -683,7 +706,7 @@ function startFromWO(id, num, addr, type) {
   techTab('log-job');
 }
 
-// âââ Log a Job ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Log a Job ────────────────────────────────────────────────────────────────
 function addMaterial() {
   const id = ++matCount;
   const row = document.createElement('div');
@@ -693,7 +716,7 @@ function addMaterial() {
     <input type="text"   placeholder="Item name"  id="mat-name-${id}">
     <input type="number" placeholder="1"  min="1" id="mat-qty-${id}"  value="1">
     <input type="number" placeholder="0.00" min="0" step="0.01" id="mat-cost-${id}">
-    <button class="mat-del" onclick="removeMaterial(${id})">Ã</button>`;
+    <button class="mat-del" onclick="removeMaterial(${id})">×</button>`;
   document.getElementById('mat-list').appendChild(row);
 }
 
@@ -745,7 +768,7 @@ async function submitJob() {
 
   const btn = document.getElementById('submit-job-btn');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Submittingâ¦';
+  btn.innerHTML = '<span class="spinner"></span>Submitting…';
 
   try {
     const res = await api('closeWorkOrder', {
@@ -771,7 +794,7 @@ async function submitJob() {
     const addBtn = document.querySelector('.photo-add');
     document.querySelectorAll('.photo-thumb').forEach(el => el.remove());
 
-    alertEl.innerHTML = '<div class="alert alert-success">â Job logged! Rentvine updated and approval email sent.</div>';
+    alertEl.innerHTML = '<div class="alert alert-success">✓ Job logged! Rentvine updated and approval email sent.</div>';
     setTimeout(() => alertEl.innerHTML = '', 6000);
 
     // Reload work orders
@@ -790,15 +813,15 @@ function renderMyJobs() {
   el.innerHTML = myJobsToday.map(j => `
     <div class="wo-card" style="cursor:default">
       <div class="wo-head">
-        <span class="wo-num">WO ${j.woRef || 'â'}</span>
+        <span class="wo-num">WO ${j.woRef || '—'}</span>
         <span class="badge badge-completed">Submitted</span>
       </div>
       <div class="wo-addr">${j.address}</div>
-      <div class="wo-meta">${j.jobType} Â· ${j.timeIn}â${j.timeOut} Â· logged at ${j.submittedAt}</div>
+      <div class="wo-meta">${j.jobType} · ${j.timeIn}–${j.timeOut} · logged at ${j.submittedAt}</div>
     </div>`).join('');
 }
 
-// âââ Admin login ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Admin login ──────────────────────────────────────────────────────────────
 async function adminLogin() {
   const pw    = document.getElementById('admin-pw').value;
   const alert = document.getElementById('admin-login-alert');
@@ -815,7 +838,7 @@ async function adminLogin() {
 
 function adminLogout() { showView('view-login'); }
 
-// âââ Admin dashboard ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Admin dashboard ──────────────────────────────────────────────────────────
 function adminTab(id) {
   document.querySelectorAll('#admin-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
   document.querySelectorAll('#view-admin .tab-content').forEach(c => c.classList.toggle('active', c.id === `tc-${id}`));
@@ -832,33 +855,40 @@ async function loadProperties() {
   if (!sel) return;
   try {
     const data = await api('listProperties', {});
-    const props = data.data || data.results || data.properties || (Array.isArray(data) ? data : []);
-    sel.innerHTML = '<option value="">â Select property â</option>' +
+    const raw = data.data || data.results || data.properties || (Array.isArray(data) ? data : []);
+    // Rentvine wraps each property in { property: {...} }
+    const props = raw.map(p => p.property || p);
+    // Build a global property map for WO address lookups
+    window.__propMap = {};
+    props.forEach(p => { if (p.propertyID) window.__propMap[p.propertyID] = p; });
+    sel.innerHTML = '<option value="">-- Select property --</option>' +
       props.map(p => {
-        const addr = p.address || p.streetAddress || p.name || `Property ${p.id}`;
-        const city  = p.city  ? `, ${p.city}`  : '';
-        const label = `${addr}${city}`;
-        return `<option value="${p.id}" data-portfolio="${p.portfolioID || p.portfolio_id || ''}">${label}</option>`;
+        const id   = p.propertyID || p.id;
+        const addr = p.address || p.streetAddress || p.name || ('Property ' + id);
+        const city = p.city ? ', ' + p.city : '';
+        const label = addr + city;
+        return `<option value="${id}" data-portfolio="${p.portfolioID || ''}">${label}</option>`;
       }).join('');
   } catch (e) {
-    sel.innerHTML = '<option value="">â Could not load properties â</option>';
+    sel.innerHTML = '<option value="">-- Could not load properties --</option>';
     console.error('loadProperties error:', e.message);
   }
 }
 
 function onPropertySelect() {
-  // nothing extra needed â propertyID/portfolioID read from selected option at submit time
+  // nothing extra needed — propertyID/portfolioID read from selected option at submit time
 }
 
 async function loadAdminWOs() {
   const container = document.getElementById('admin-wo-list');
-  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loadingâ¦</div>';
+  container.innerHTML = '<div class="loading"><span class="spinner"></span>Loading...</div>';
   try {
     const data = await api('listWorkOrders', {});
-    allWOs = Array.isArray(data) ? data
+    const raw = Array.isArray(data) ? data
            : Array.isArray(data.data) ? data.data
-           : Array.isArray(data.work_orders) ? data.work_orders
            : [];
+    // Rentvine wraps each WO in { workOrder: {...}, contact: {...} }
+    allWOs = raw.map(normalizeWO);
     renderAdminStats();
     renderAdminWOs();
   } catch (e) {
@@ -875,8 +905,11 @@ function renderAdminStats() {
 }
 
 function isOpen(wo) {
-  const s = (wo.status || wo.work_order_status || '').toLowerCase();
-  return !s || s === 'open' || s === 'new' || s === 'in_progress' || s === 'pending';
+  // Rentvine: primaryWorkOrderStatusID 1=New/Open, 2=In Progress, others=closed
+  const s = wo.status;
+  if (s !== undefined) return s === '1' || s === '2' || s === 1 || s === 2;
+  const st = (wo.work_order_status || '').toLowerCase();
+  return !st || st === 'open' || st === 'new' || st === 'in_progress' || st === 'pending';
 }
 
 function filterWO(status) {
@@ -895,26 +928,26 @@ function renderAdminWOs() {
 
   if (!list.length) { container.innerHTML = '<div class="empty">No work orders found.</div>'; return; }
   container.innerHTML = list.map(wo => {
-    const id    = wo.id || wo.work_order_id;
-    const num   = wo.work_order_number || wo.number || id;
-    const addr  = wo.property_address || wo.address || wo.location || extractAddress(wo);
-    const type  = wo.work_order_type || wo.type || wo.category || '';
-    const sched = wo.scheduled_start ? new Date(wo.scheduled_start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    const id    = wo.id;
+    const num   = wo.number || id;
+    const addr  = woAddress(wo);
+    const type  = wo.type || '';
+    const sched = wo.scheduledStart ? new Date(wo.scheduledStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     const open  = isOpen(wo);
-    const assign = wo.assigned_to || wo.assignee || wo.assigned_vendor || extractAssigned(wo) || 'â';
+    const assign = wo.vendorName || extractAssigned(wo) || '';
     return `<div class="wo-card" style="cursor:default">
       <div class="wo-head">
         <span class="wo-num">WO #${num}</span>
         <span class="badge ${open ? 'badge-open' : 'badge-completed'}">${open ? 'Open' : 'Completed'}</span>
       </div>
-      <div class="wo-addr">${addr || 'No address'}</div>
-      <div class="wo-meta">${[type, assign !== 'â' ? 'Assigned: '+assign : '', sched].filter(Boolean).join(' Â· ')}</div>
+      <div class="wo-addr">${addr || wo.description?.slice(0, 80) || 'No address'}</div>
+      <div class="wo-meta">${[type, assign ? 'Assigned: ' + assign : '', sched].filter(Boolean).join(' - ')}</div>
     </div>`;
   }).join('');
 }
 
 function extractAssigned(wo) {
-  const m = (wo.notes || wo.description || '').match(/Assigned:\s*([^\n|]+)/i);
+  const m = (wo.notes || '').match(/Assigned:\s*([^\n|]+)/i);
   return m ? m[1].trim() : '';
 }
 
@@ -936,11 +969,11 @@ async function createWorkOrder() {
   if (!jobType)    { alertEl.innerHTML = '<div class="alert alert-error">Job type is required.</div>'; return; }
   alertEl.innerHTML = '';
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Creatingâ¦';
+  btn.innerHTML = '<span class="spinner"></span>Creating…';
 
   try {
     await api('createWorkOrder', { address, propertyID, portfolioID, jobType, assignedTo: assignTo, scheduledDate: date, scheduledTime: time, description: desc });
-    alertEl.innerHTML = '<div class="alert alert-success">â Work order created in Rentvine!</div>';
+    alertEl.innerHTML = '<div class="alert alert-success">✓ Work order created in Rentvine!</div>';
     propSel.value = '';
     ['wo-desc'].forEach(id => document.getElementById(id).value = '');
     ['wo-type','wo-assign'].forEach(id => document.getElementById(id).value = '');
@@ -974,10 +1007,10 @@ async function loadAdminTechs() {
   }
 }
 
-// âââ Utility ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Utility ──────────────────────────────────────────────────────────────────
 function esc(s) { return (s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
 
-// âââ Init âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ─── Init ─────────────────────────────────────────────────────────────────────
 loadTechNames();
 </script>
 </body>
