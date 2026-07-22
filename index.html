@@ -538,6 +538,7 @@ let myJobsToday   = [];   // tech's submitted jobs this session
 let photoFiles    = [];
 let matCount      = 0;
 let woFilter      = 'open';
+let techList      = [];   // cached tech names for assign dropdowns
 
 // ─── API ──────────────────────────────────────────────────────────────────────
 async function api(action, data = {}) {
@@ -602,9 +603,10 @@ function techLogout() { currentTech = null; pin = ''; renderPin(); showView('vie
 async function loadTechNames() {
   try {
     const res = await api('getTechs');
+    techList = res.techs || [];
     const sel = document.getElementById('tech-select');
     const woSel = document.getElementById('wo-assign');
-    (res.techs || []).forEach(t => {
+    techList.forEach(t => {
       sel.innerHTML += `<option value="${t.name}">${t.name}</option>`;
       woSel.innerHTML += `<option value="${t.name}">${t.name}</option>`;
     });
@@ -624,18 +626,15 @@ async function loadTechDashboard() {
   const container = document.getElementById('tech-wo-list');
   container.innerHTML = '<div class="loading"><span class="spinner"></span>Loading...</div>';
   try {
+    // Build property map for address lookups (if not already loaded)
+    if (!window.__propMap) await loadProperties();
+
     const data = await api('listWorkOrders', { status: 'open' });
     const raw = Array.isArray(data) ? data
               : Array.isArray(data.data) ? data.data
               : [];
-    // Rentvine wraps each WO in { workOrder: {...}, contact: {...} }
-    const list = raw.map(normalizeWO);
-
-    // Filter for this tech — name appears in notes ("Assigned: TechName") or vendor contact
-    workOrders = list.filter(wo => {
-      const haystack = [wo.description, wo.notes, wo.vendorName].filter(Boolean).join(' ').toLowerCase();
-      return haystack.includes(currentTech.name.toLowerCase());
-    });
+    // Show all open WOs — techs see everything and pick their assigned jobs
+    workOrders = raw.map(normalizeWO);
 
     renderTechWOs(container);
   } catch (e) {
@@ -846,31 +845,41 @@ function adminTab(id) {
 }
 
 async function loadAdminDashboard() {
+  await loadProperties();   // build __propMap before rendering WO cards
   loadAdminWOs();
-  loadProperties();
 }
 
 async function loadProperties() {
+  // Always build __propMap (called from both tech and admin paths)
+  window.__propMap = {};
   const sel = document.getElementById('wo-property');
-  if (!sel) return;
   try {
-    const data = await api('listProperties', {});
-    const raw = data.data || data.results || data.properties || (Array.isArray(data) ? data : []);
-    // Rentvine wraps each property in { property: {...} }
-    const props = raw.map(p => p.property || p);
-    // Build a global property map for WO address lookups
-    window.__propMap = {};
-    props.forEach(p => { if (p.propertyID) window.__propMap[p.propertyID] = p; });
-    sel.innerHTML = '<option value="">-- Select property --</option>' +
-      props.map(p => {
-        const id   = p.propertyID || p.id;
-        const addr = p.address || p.streetAddress || p.name || ('Property ' + id);
-        const city = p.city ? ', ' + p.city : '';
-        const label = addr + city;
-        return `<option value="${id}" data-portfolio="${p.portfolioID || ''}">${label}</option>`;
-      }).join('');
+    // Paginate until we have every property
+    let allProps = [];
+    const limit = 200;
+    let offset = 0;
+    while (true) {
+      const data = await api('listProperties', { limit, offset });
+      const raw = data.data || data.results || data.properties || (Array.isArray(data) ? data : []);
+      const page = raw.map(p => p.property || p);
+      allProps = allProps.concat(page);
+      if (page.length < limit) break;
+      offset += limit;
+    }
+    // Build global property map for WO address lookups
+    allProps.forEach(p => { if (p.propertyID) window.__propMap[p.propertyID] = p; });
+    // Only populate the dropdown if it exists (admin view)
+    if (sel) {
+      sel.innerHTML = '<option value="">-- Select property --</option>' +
+        allProps.map(p => {
+          const id   = p.propertyID || p.id;
+          const addr = p.address || p.streetAddress || p.name || ('Property ' + id);
+          const city = p.city ? ', ' + p.city : '';
+          return `<option value="${id}" data-portfolio="${p.portfolioID || ''}">${addr}${city}</option>`;
+        }).join('');
+    }
   } catch (e) {
-    sel.innerHTML = '<option value="">-- Could not load properties --</option>';
+    if (sel) sel.innerHTML = '<option value="">-- Could not load properties --</option>';
     console.error('loadProperties error:', e.message);
   }
 }
@@ -935,13 +944,22 @@ function renderAdminWOs() {
     const sched = wo.scheduledStart ? new Date(wo.scheduledStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     const open  = isOpen(wo);
     const assign = wo.vendorName || extractAssigned(wo) || '';
+    const techOpts = techList.map(t =>
+      `<option value="${t.name}" ${assign === t.name ? 'selected' : ''}>${t.name}</option>`
+    ).join('');
     return `<div class="wo-card" style="cursor:default">
       <div class="wo-head">
         <span class="wo-num">WO #${num}</span>
         <span class="badge ${open ? 'badge-open' : 'badge-completed'}">${open ? 'Open' : 'Completed'}</span>
       </div>
       <div class="wo-addr">${addr || wo.description?.slice(0, 80) || 'No address'}</div>
-      <div class="wo-meta">${[type, assign ? 'Assigned: ' + assign : '', sched].filter(Boolean).join(' - ')}</div>
+      <div class="wo-meta">${[type, sched].filter(Boolean).join(' - ')}</div>
+      ${open ? `<div class="wo-assign-row" style="display:flex;gap:8px;margin-top:10px;align-items:center">
+        <select id="asgn-${id}" style="flex:1;padding:6px 8px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:13px">
+          <option value="">— Unassigned —</option>${techOpts}
+        </select>
+        <button class="btn btn-sm btn-primary" onclick="assignWO('${id}','${num}')">Assign</button>
+      </div>` : assign ? `<div class="wo-meta">Assigned: ${assign}</div>` : ''}
     </div>`;
   }).join('');
 }
@@ -949,6 +967,26 @@ function renderAdminWOs() {
 function extractAssigned(wo) {
   const m = (wo.notes || '').match(/Assigned:\s*([^\n|]+)/i);
   return m ? m[1].trim() : '';
+}
+
+async function assignWO(woId, woNum) {
+  const sel = document.getElementById(`asgn-${woId}`);
+  const techName = sel ? sel.value : '';
+  const btn = sel ? sel.nextElementSibling : null;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    await api('updateWorkOrder', {
+      id: woId,
+      notes: techName ? `Assigned: ${techName}` : 'Unassigned'
+    });
+    // Update local cache
+    const wo = allWOs.find(w => String(w.id) === String(woId));
+    if (wo) wo.vendorName = techName;
+    if (btn) { btn.textContent = '✓'; setTimeout(() => { btn.disabled = false; btn.textContent = 'Assign'; }, 1500); }
+  } catch (e) {
+    alert(`Could not assign WO #${woNum}: ${e.message}`);
+    if (btn) { btn.disabled = false; btn.textContent = 'Assign'; }
+  }
 }
 
 async function createWorkOrder() {
